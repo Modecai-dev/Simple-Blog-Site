@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add Post</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css"
+    />
+
+    <style>
+      body {
+        background: #f4f7fc;
+      }
+
+      .navbar {
+        background: white;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      .card-modern {
+        max-width: 600px;
+        margin: 60px auto;
+        padding: 25px;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="navbar border-bottom">
+      <div class="container d-flex justify-content-between align-items-center">
+        <span class="fw-bold">Simple Blog</span>
+
+        <div class="d-flex align-items-center gap-2">
+          <!-- CATEGORY DROPDOWN -->
+          <div class="dropdown">
+            <button
+              class="btn btn-light btn-modern dropdown-toggle"
+              type="button"
+              data-bs-toggle="dropdown"
+            >
+              <i class="fa fa-folder me-1"></i> Categories
+            </button>
+
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+              <li>
+                <a class="dropdown-item" href="/"> All Categories </a>
+              </li>
+
+              <li><hr class="dropdown-divider" /></li>
+
+              <li>
+                <a class="dropdown-item" href="/category/1/"> News </a>
+              </li>
+
+              <li><hr class="dropdown-divider" /></li>
+
+              <li>
+                <a class="dropdown-item" href="/category/2/"> Sports </a>
+              </li>
+
+              <li><hr class="dropdown-divider" /></li>
+
+              <li>
+                <a class="dropdown-item" href="/category/3/"> Finance </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="card-modern">
+      <h5 class="fw-bold mb-4">Add</h5>
+
+      {% if message %}
+      <div class="card bg-alert">{{ message }}</div>
+      {% endif %}
+
+      <form method="post" action="/add" class="needs-validation" novalidate>
+        {% csrf_token %}
+
+        <div class="mb-3">
+          <label class="small text-muted">Title</label>
+          <input type="text" name="title" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+          <label class="small text-muted">Content</label>
+          <textarea name="content" class="form-control" required></textarea>
+        </div>
+
+        <div class="mb-4">
+          <label class="small text-muted">Category</label>
+          <select name="category" class="form-select" required>
+            <option value="" disabled selected>Select Option</option>
+            <option value="1">News</option>
+            <option value="2">Sports</option>
+            <option value="3">Finance</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="small text-muted">Date Created</label>
+          <input type="date" name="date" class="form-control" required />
+        </div>
+
+        <div class="d-flex justify-content-between">
+          <a href="/" class="btn btn-light">Cancel</a>
+          <button class="btn btn-primary">Add</button>
+        </div>
+      </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
